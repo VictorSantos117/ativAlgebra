@@ -1,0 +1,59 @@
+\documentclass[a4paper, 12pt]{article}
+\usepackage[utf8]{inputenc} 
+\usepackage[brazil]{babel}
+\usepackage[lmargin=3cm, tmargin=3cm, rmargin=2cm, bmargin=2cm]{geometry}
+\usepackage{amsmath, amsthm, amsfonts, amssymb, dsfont, mathtools} 
+\usepackage{graphicx} 
+
+
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    {\Large Fatec Rubens Lara \par}
+    \vspace{1cm}
+    {\large Ciência de Dados \par}
+    \vspace{2cm}
+    {\huge\bfseries Análise de Similaridade entre Comentários \par}
+    \vspace{2cm}
+    {\Large Aluno: Victor Ferreira Santos \par}
+    \vspace{0.9cm}
+    \vfill
+    {\large Novembro 2025 \par}
+\end{titlepage}
+
+
+
+
+
+
+
+
+\section{Introdução}
+
+\subsection{Sobre o dataset escolhido}
+
+O dataset escolhido para o desenvolvimento da pesquisa consiste em 10 reviews de jogos realizadas por usuários. Esse conjunto de dados fornece uma amostra representativa de opiniões distintas sobre diferentes aspectos dos jogos, como jogabilidade, gráficos, enredo e mecânicas de interação. Cada review é composto por texto livre, permitindo capturar variações linguísticas naturais, incluindo diferenças de vocabulário, estilo de escrita e complexidade sintática, o que representa um desafio interessante para a análise de similaridade textual.
+
+\section{Metodologia}
+
+O trabalho teve por objetivo desenvolver um sistema capaz de identificar comentários semelhantes em avaliações de jogos e comparar uma query fornecida pelo usuário com os comentários existentes. Para isso, utilizou-se uma abordagem baseada em TF-IDF (Term Frequency – Inverse Document Frequency) e similaridade de cosseno, implementada em Python com numpy, sem dependência de bibliotecas de machine learning externas.
+
+Os comentários foram armazenados diretamente em um array no código, cada comentário passou por pré-processamento textual, incluindo conversão para minúsculas, remoção de pontuação e tokenização em palavras individuais, garantindo consistência na representação dos termos. A partir dos tokens, foi criado um vocabulário único, que permitiu construir vetores TF-IDF para cada comentário. O TF-IDF combina a frequência de cada palavra em um comentário com sua importância em todo o conjunto de dados, destacando termos relevantes e penalizando palavras comuns.
+
+A similaridade entre comentários foi medida utilizando o coeficiente de cosseno, permitindo identificar os cinco comentários mais próximos semanticamente de cada registro. Para a consulta por query, a frase do usuário passou pelo mesmo pré-processamento e foi convertida em vetor TF-IDF, permitindo calcular sua similaridade com todos os comentários e retornar os cinco mais semelhantes.
+
+\section{Análise}
+Para a análise foi utilizada a query "gráficos excelentes e jogabilidade divertida, que retornou os resultados a seguir
+ 
+    \includegraphics[width=1\linewidth]{image.png}
+    \label{fig:placeholder}
+
+O resultado mostra como o sistema identifica a proximidade semântica entre a query e os comentários do dataset. O comentário “Gostei muito do jogo, gráficos excelentes e jogabilidade divertida” apresenta a maior similaridade (0,74), pois compartilha praticamente todas as palavras-chave da query, refletindo correspondência quase exata. Comentários como “Gráficos incríveis e jogabilidade fluida” e “Adorei os gráficos e a história envolvente” obtêm pontuações intermediárias (0,45 e 0,22), pois possuem termos parcialmente coincidentes com a query, mantendo alguma relação temática, mas não correspondendo completamente. Já comentários como “O jogo está incompleto e ainda custa R\$300,0!” e “História cativante e gameplay desafiadora, certamente um dos jogos de todos os tempos” apresentam similaridade muito baixa (0,07 e 0,06), pois abordam aspectos distintos ou não compartilham palavras relevantes, mostrando que o sistema consegue diferenciar claramente comentários semanticamente próximos daqueles que apenas tangenciam a temática da query.
+
+
+
+
+
+\end{document}
